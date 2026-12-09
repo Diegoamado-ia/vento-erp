@@ -1,0 +1,2891 @@
+[
+  {
+    "id": 1,
+    "razonSocial": "SUCESION DE BARBERO ARMANDO LUIS",
+    "cuit": "20054059354",
+    "condicionIva": "Responsable Inscripto",
+    "comprobantes": [
+      {
+        "id": 1793831848904,
+        "tipoOp": "VENTA",
+        "fecha": "2026-10-06",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 88,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 9216900,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1935548.9999999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 9216900,
+        "totalIva": 1935548.9999999998,
+        "total": 11152449,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1102100",
+        "moneda": "USD",
+        "tipoCambio": 1540,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 11152449,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 9216900
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1935548.9999999998
+          }
+        ]
+      },
+      {
+        "id": 1793841896090,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-10-08",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 5,
+        "numero": 919,
+        "cuit": "20244287752",
+        "razonSocial": "GONZALEZ MARIANO GASTON",
+        "neto105": 0,
+        "neto21": 52438,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 11011.98,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 52438,
+        "totalIva": 11011.98,
+        "total": 63450,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "2102002",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 52438.02,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 11011.98,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 63450
+          }
+        ]
+      },
+      {
+        "id": 1793841896091,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-10-16",
+        "tipoCodigo": 11,
+        "tipoNombre": "FC C",
+        "pv": 1,
+        "numero": 60,
+        "cuit": "27441110443",
+        "razonSocial": "DUCA MANZUR LUISINA",
+        "neto105": 0,
+        "neto21": 0,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 0,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 1800000,
+        "otrosTributos": 1400000,
+        "netoTotal": 0,
+        "totalIva": 0,
+        "total": 1800000,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 1800000,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101200",
+            "debe": 0,
+            "haber": 1800000
+          }
+        ]
+      },
+      {
+        "id": 1793841896092,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-10-31",
+        "tipoCodigo": 63,
+        "tipoNombre": "LIQ A",
+        "pv": 1020,
+        "numero": 98775,
+        "cuit": "30500008454",
+        "razonSocial": "BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 90.57,
+        "neto21": 0,
+        "neto27": 0,
+        "iva105": 9.51,
+        "iva21": 0,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 90.57,
+        "totalIva": 9.51,
+        "total": 100.08,
+        "cuentaNeto": "4102017",
+        "cuentaIva": "2102002",
+        "cuentaContrapartida": "1101200",
+        "moneda": "$",
+        "tipoCambio": 1
+      },
+      {
+        "id": 1793841896093,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-10-23",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 6,
+        "numero": 5356,
+        "cuit": "20244287752",
+        "razonSocial": "GONZALEZ MARIANO GASTON",
+        "neto105": 0,
+        "neto21": 3202479.33,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 672520.66,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 3202479.33,
+        "totalIva": 672520.66,
+        "total": 3875000,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "2102002",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 3202479.34,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 672520.66,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101200",
+            "debe": 0,
+            "haber": 3875000
+          }
+        ]
+      },
+      {
+        "id": 1793882844396,
+        "tipoOp": "VENTA",
+        "fecha": "2026-01-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 79,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 8857800,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1860137.9999999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 8857800,
+        "totalIva": 1860137.9999999998,
+        "total": 10717938,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1480,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 10717938,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 8857800
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1860137.9999999998
+          }
+        ]
+      },
+      {
+        "id": 1793882844397,
+        "tipoOp": "VENTA",
+        "fecha": "2026-02-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 80,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 8768025,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1841285.2499999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 8768025,
+        "totalIva": 1841285.2499999998,
+        "total": 10609310.25,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1465,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 10609310.25,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 8768025
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1841285.2499999998
+          }
+        ]
+      },
+      {
+        "id": 1793882844398,
+        "tipoOp": "VENTA",
+        "fecha": "2026-03-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 81,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 8498700,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1784726.9999999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 8498700,
+        "totalIva": 1784726.9999999998,
+        "total": 10283427,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1420,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 10283427,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 8498700
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1784726.9999999998
+          }
+        ]
+      },
+      {
+        "id": 1793882844399,
+        "tipoOp": "VENTA",
+        "fecha": "2026-04-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 82,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 8408925,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1765874.2499999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 8408925,
+        "totalIva": 1765874.2499999998,
+        "total": 10174799.25,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1405,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 10174799.25,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 8408925
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1765874.2499999998
+          }
+        ]
+      },
+      {
+        "id": 1793882844400,
+        "tipoOp": "VENTA",
+        "fecha": "2026-05-02",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 83,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 8468775,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1778442.7499999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 8468775,
+        "totalIva": 1778442.7499999998,
+        "total": 10247217.75,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1415,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 10247217.75,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 8468775
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1778442.7499999998
+          }
+        ]
+      },
+      {
+        "id": 1793882844401,
+        "tipoOp": "VENTA",
+        "fecha": "2026-06-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 84,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 8558550,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1797295.4999999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 8558550,
+        "totalIva": 1797295.4999999998,
+        "total": 10355845.5,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1430,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 10355845.5,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 8558550
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1797295.4999999998
+          }
+        ]
+      },
+      {
+        "id": 1793882844402,
+        "tipoOp": "VENTA",
+        "fecha": "2026-07-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 85,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 8977500,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1885274.9999999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 8977500,
+        "totalIva": 1885274.9999999998,
+        "total": 10862775,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1500,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 10862775,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 8977500
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1885274.9999999998
+          }
+        ]
+      },
+      {
+        "id": 1793882844403,
+        "tipoOp": "VENTA",
+        "fecha": "2026-08-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 86,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 9037350,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1897843.4999999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 9037350,
+        "totalIva": 1897843.4999999998,
+        "total": 10935193.5,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1510,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 10935193.5,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 9037350
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1897843.4999999998
+          }
+        ]
+      },
+      {
+        "id": 1793882844404,
+        "tipoOp": "VENTA",
+        "fecha": "2026-09-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 87,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 9157050,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1922980.4999999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 9157050,
+        "totalIva": 1922980.4999999998,
+        "total": 11080030.5,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1101200",
+        "moneda": "USD",
+        "tipoCambio": 1530,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 11080030.5,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 9157050
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1922980.4999999998
+          }
+        ]
+      },
+      {
+        "id": 1794192033499,
+        "tipoOp": "VENTA",
+        "fecha": "2026-11-01",
+        "tipoCodigo": 201,
+        "tipoNombre": "FCE A",
+        "pv": 3,
+        "numero": 89,
+        "cuit": "30647227119",
+        "razonSocial": "FINNING ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 9336600,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 1960685.9999999998,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 9336600,
+        "totalIva": 1960685.9999999998,
+        "total": 11297286,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2.1.02",
+        "cuentaContrapartida": "1.1.04",
+        "moneda": "USD",
+        "tipoCambio": 1560,
+        "lineasAsiento": [
+          {
+            "cuenta": "1102000",
+            "debe": 11297286,
+            "haber": 0
+          },
+          {
+            "cuenta": "4101001",
+            "debe": 0,
+            "haber": 9336600
+          },
+          {
+            "cuenta": "2102001",
+            "debe": 0,
+            "haber": 1960685.9999999998
+          }
+        ]
+      },
+      {
+        "id": 1795455019194,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-03-18",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 3,
+        "numero": 10218,
+        "cuit": "24269068589",
+        "razonSocial": "ROLDAN PAULO DAVID",
+        "neto105": 0,
+        "neto21": 159504.13,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 33495.87,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 159504.13,
+        "totalIva": 33495.87,
+        "total": 193000,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 159504.13,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 33495.87,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 193000
+          }
+        ]
+      },
+      {
+        "id": 1795455019195,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-04-13",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 2,
+        "numero": 723,
+        "cuit": "20221437463",
+        "razonSocial": "GOBEL GONZALO",
+        "neto105": 0,
+        "neto21": 272727.29,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 57272.73,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 272727.29,
+        "totalIva": 57272.73,
+        "total": 330000,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 272727.29,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 57272.73,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 330000.02
+          }
+        ]
+      },
+      {
+        "id": 1795455019201,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-04-22",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 189,
+        "numero": 2278,
+        "cuit": "30712099166",
+        "razonSocial": "INGACOT COMERCIAL S.A.",
+        "neto105": 0,
+        "neto21": 204554.02,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 42956.35,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 204554.02,
+        "totalIva": 42956.35,
+        "total": 247510.37,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 204554.02,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 42956.35,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 247510.37
+          }
+        ]
+      },
+      {
+        "id": 1795455019202,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-04-28",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 3,
+        "numero": 502,
+        "cuit": "30717688941",
+        "razonSocial": "ZINGUERIA TODO GALVA S. CAP I SECC IV",
+        "neto105": 0,
+        "neto21": 150000,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 31500,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 150000,
+        "totalIva": 31500,
+        "total": 181500,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 150000,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 31500,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 181500
+          }
+        ]
+      },
+      {
+        "id": 1795455019203,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-05-26",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 8,
+        "numero": 75409,
+        "cuit": "30710169612",
+        "razonSocial": "B Y C INFRAESTRUCTURA Y CONSTRUCCIONES S.R.L",
+        "neto105": 0,
+        "neto21": 42818.02,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 8991.78,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 42818.02,
+        "totalIva": 8991.78,
+        "total": 51809.8,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 42818.02,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 8991.78,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 51809.8
+          }
+        ]
+      },
+      {
+        "id": 1795455019204,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-05-26",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 1115,
+        "numero": 5024,
+        "cuit": "30697465983",
+        "razonSocial": "NALDO LOMBARDI S A",
+        "neto105": 0,
+        "neto21": 299008.18,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 62791.72,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 18199.19,
+        "netoTotal": 299008.18,
+        "totalIva": 62791.72,
+        "total": 379999.09,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "2102002",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 299008.18,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 62791.72,
+            "haber": 0
+          },
+          {
+            "cuenta": "4102018",
+            "debe": 18199.19,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 379999.09
+          }
+        ]
+      },
+      {
+        "id": 1795455019205,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-07-13",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 4,
+        "numero": 4429,
+        "cuit": "27328678107",
+        "razonSocial": "IURETIG ANA CATALINA",
+        "neto105": 0,
+        "neto21": 30056.43,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 6311.85,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 30056.43,
+        "totalIva": 6311.85,
+        "total": 36368.28,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 30056.43,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 6311.85,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 36368.28
+          }
+        ]
+      },
+      {
+        "id": 1795455019207,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-10-09",
+        "tipoCodigo": 81,
+        "tipoNombre": "TK-FC A",
+        "pv": 5,
+        "numero": 12736,
+        "cuit": "20270290915",
+        "razonSocial": "KESSLER FEDERICO",
+        "neto105": 0,
+        "neto21": 19249.57,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 4042.41,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 19249.57,
+        "totalIva": 4042.41,
+        "total": 23292,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 19249.59,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 4042.41,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 23292
+          }
+        ]
+      },
+      {
+        "id": 1795455019211,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-11-06",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 6,
+        "numero": 5370,
+        "cuit": "20244287752",
+        "razonSocial": "GONZALEZ MARIANO GASTON",
+        "neto105": 0,
+        "neto21": 3243801.67,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 681198.35,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 3243801.67,
+        "totalIva": 681198.35,
+        "total": 3925000,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 3243801.65,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 681198.35,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101200",
+            "debe": 0,
+            "haber": 3925000
+          }
+        ]
+      },
+      {
+        "id": 1795455019212,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-11-19",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 5,
+        "numero": 9246,
+        "cuit": "20114980022",
+        "razonSocial": "ALBIN ENRIQUE HECTOR",
+        "neto105": 0,
+        "neto21": 415008.26,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 87151.73,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 415008.26,
+        "totalIva": 87151.73,
+        "total": 502159.99,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 415008.26,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 87151.73,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101200",
+            "debe": 0,
+            "haber": 502159.99
+          }
+        ]
+      },
+      {
+        "id": 1795455019213,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-11-19",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 7,
+        "numero": 11360,
+        "cuit": "30715718339",
+        "razonSocial": "CASA BOUCIGUEZ S. A.",
+        "neto105": 0,
+        "neto21": 51487.6,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 10812.4,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 2574.38,
+        "netoTotal": 51487.6,
+        "totalIva": 10812.4,
+        "total": 64874.38,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 51487.6,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 10812.4,
+            "haber": 0
+          },
+          {
+            "cuenta": "1103700",
+            "debe": 2574.38,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101100",
+            "debe": 0,
+            "haber": 64874.38
+          }
+        ]
+      },
+      {
+        "id": 1795455019214,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-11-19",
+        "tipoCodigo": 11,
+        "tipoNombre": "FC C",
+        "pv": 1,
+        "numero": 67,
+        "cuit": "27441110443",
+        "razonSocial": "DUCA MANZUR LUISINA",
+        "neto105": 0,
+        "neto21": 0,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 0,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 1500000,
+        "otrosTributos": 750000,
+        "netoTotal": 0,
+        "totalIva": 0,
+        "total": 1500000,
+        "cuentaNeto": "4102018",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102018",
+            "debe": 1500000,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101200",
+            "debe": 0,
+            "haber": 1500000
+          }
+        ]
+      },
+      {
+        "id": 1795456309148,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-01-31",
+        "tipoCodigo": 63,
+        "tipoNombre": "LIQ A",
+        "pv": 1,
+        "numero": 31012026,
+        "cuit": "30500008454",
+        "razonSocial": "BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 1362332.59,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 286089.84,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 1362332.59,
+        "totalIva": 286089.84,
+        "total": 1648422.43,
+        "cuentaNeto": "4102017",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102017",
+            "debe": 1362332.59,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 286089.84,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101200",
+            "debe": 0,
+            "haber": 1648422.43
+          }
+        ]
+      },
+      {
+        "id": 1795456309149,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-04-30",
+        "tipoCodigo": 63,
+        "tipoNombre": "LIQ A",
+        "pv": 1,
+        "numero": 30042026,
+        "cuit": "30500008454",
+        "razonSocial": "BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 1181.74,
+        "neto21": 0,
+        "neto27": 0,
+        "iva105": 123.13,
+        "iva21": 0,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 1181.74,
+        "totalIva": 123.13,
+        "total": 1304.87,
+        "cuentaNeto": "4102017",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102017",
+            "debe": 1181.74,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 123.13,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101200",
+            "debe": 0,
+            "haber": 1304.87
+          }
+        ]
+      },
+      {
+        "id": 1795456309150,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-05-31",
+        "tipoCodigo": 63,
+        "tipoNombre": "LIQ A",
+        "pv": 1,
+        "numero": 31052026,
+        "cuit": "30500008454",
+        "razonSocial": "BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 1181.74,
+        "neto21": 0,
+        "neto27": 0,
+        "iva105": 123.13,
+        "iva21": 0,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 1181.74,
+        "totalIva": 123.13,
+        "total": 1304.87,
+        "cuentaNeto": "4102017",
+        "cuentaIva": "1.1.03",
+        "cuentaContrapartida": "2.1.01",
+        "moneda": "$",
+        "tipoCambio": 1,
+        "lineasAsiento": [
+          {
+            "cuenta": "4102017",
+            "debe": 1181.74,
+            "haber": 0
+          },
+          {
+            "cuenta": "2102002",
+            "debe": 123.13,
+            "haber": 0
+          },
+          {
+            "cuenta": "1101200",
+            "debe": 0,
+            "haber": 1304.87
+          }
+        ]
+      }
+    ],
+    "planCuentas": [
+      {
+        "codigo": "1000000",
+        "nombre": "Activo",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1100000",
+        "nombre": "Activo Corriente",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1101000",
+        "nombre": "Caja y Bancos",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1101100",
+        "nombre": "Caja",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1101200",
+        "nombre": "Banco Santander Rio Cta. Cte.",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1101300",
+        "nombre": "Fondo Fijo",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1101400",
+        "nombre": "Valores a Depositar",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102000",
+        "nombre": "Créditos por Ventas",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102100",
+        "nombre": "Deudores Varios",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102150",
+        "nombre": "Deudores por Ventas",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1102200",
+        "nombre": "Documentos a Cobrar",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102300",
+        "nombre": "Deudores Morosos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102400",
+        "nombre": "Deudores en Gestion Judicial",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103000",
+        "nombre": "Otros Créditos",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1103001",
+        "nombre": "Deudores Varios",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103006",
+        "nombre": "Percepciones IVA",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103100",
+        "nombre": "Retenciones Imp. a las Gcias.",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103200",
+        "nombre": "Imp. creditos compensable",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103300",
+        "nombre": "Accionistas",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103301",
+        "nombre": "Cuenta Particular XX",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103302",
+        "nombre": "Cuenta Particular YY",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103400",
+        "nombre": "IVA Saldo a Favor Art.24 2ºPar",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103401",
+        "nombre": "IVA Saldo a Favor Libre Dispon",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103500",
+        "nombre": "Retenciones Ing. Brutos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103501",
+        "nombre": "Retenc. SIRCREB Ing. Brutos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103600",
+        "nombre": "Anticipo Imp. a las Ganancias",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103700",
+        "nombre": "Percepciones Ing. Brutos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103800",
+        "nombre": "Saldo a Favor Ing. Brutos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103900",
+        "nombre": "Saldo a Favor Imp. a las Gcias",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1104000",
+        "nombre": "Inversiones",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1104100",
+        "nombre": "Fondos Comunes de Inversion",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1200000",
+        "nombre": "Activo No Corriente",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1201000",
+        "nombre": "Bienes de Uso",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1201100",
+        "nombre": "V.O. Maquinarias",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1201101",
+        "nombre": "Amort. Acum. Maquinarias",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1201200",
+        "nombre": "V.O. Equipos y Herramientas",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1201201",
+        "nombre": "Amort. Acum. Equipos y Herram",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1202000",
+        "nombre": "Activos Intangibles",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1202001",
+        "nombre": "Gastos de Organizacion",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1202002",
+        "nombre": "Amort. Acum. Gs.de Organizacio",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2000000",
+        "nombre": "Pasivo",
+        "tipo": "PASIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "2100000",
+        "nombre": "Pasivo Corriente",
+        "tipo": "PASIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "2101001",
+        "nombre": "Proveedores",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101200",
+        "nombre": "Prestamos comerciales",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101300",
+        "nombre": "Dividendos a Pagar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101900",
+        "nombre": "Otros Proveedores",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101951",
+        "nombre": "Honorarios Directores provisio",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101999",
+        "nombre": "Otras Deudas",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102000",
+        "nombre": "Deudas Fiscales",
+        "tipo": "PASIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "2102001",
+        "nombre": "IVA Debito Fiscal",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102002",
+        "nombre": "IVA Credito Fiscal",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102003",
+        "nombre": "IVA a Pagar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102004",
+        "nombre": "IVA Saldo a Favor Libre Disp.",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102005",
+        "nombre": "IVA Saldo a Favor Art.24 2ºPar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102100",
+        "nombre": "Ingresos Brutos a pagar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102200",
+        "nombre": "Imp. a las Ganancias a pagar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102201",
+        "nombre": "Ret. Imp. a las Ganancias",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102300",
+        "nombre": "Provision Imp. a las Ganancias",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2110000",
+        "nombre": "Deudas Comerciales",
+        "tipo": "PASIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "3000000",
+        "nombre": "Patrimonio Neto",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": false
+      },
+      {
+        "codigo": "3100000",
+        "nombre": "Aportes de los propietarios",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": false
+      },
+      {
+        "codigo": "3101001",
+        "nombre": "Capital Social",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3101002",
+        "nombre": "Aportes Irrevocables fut. susc",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3101003",
+        "nombre": "Otros Ajustes",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102000",
+        "nombre": "Resultados Acumulados",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": false
+      },
+      {
+        "codigo": "3102001",
+        "nombre": "Reserva Legal",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102002",
+        "nombre": "Otras Reservas",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102100",
+        "nombre": "Resultados Diferidos",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102200",
+        "nombre": "Resultados No Asignados",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102300",
+        "nombre": "Ajustes Rdos. Ejerc. Anteriore",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102400",
+        "nombre": "Resultado del Ejercicio",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "4000000",
+        "nombre": "Resultados",
+        "tipo": "RESULTADOS",
+        "imputable": false
+      },
+      {
+        "codigo": "4101000",
+        "nombre": "Resultados Positivos",
+        "tipo": "RESULTADOS",
+        "imputable": false
+      },
+      {
+        "codigo": "4101001",
+        "nombre": "Alquileres de inmuebles",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102000",
+        "nombre": "Resultados Negativos",
+        "tipo": "RESULTADOS",
+        "imputable": false
+      },
+      {
+        "codigo": "4102001",
+        "nombre": "Compra Repuestos",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102002",
+        "nombre": "Compra Mano de Obra",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102003",
+        "nombre": "Gastos Varios",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102004",
+        "nombre": "Telefonía",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102005",
+        "nombre": "Fletes y Viajes",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102006",
+        "nombre": "Combustibles",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102007",
+        "nombre": "Compra Herramientas",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102008",
+        "nombre": "Gas",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102009",
+        "nombre": "Luz",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102010",
+        "nombre": "Servicios Sanitarios",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102011",
+        "nombre": "Seguros",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102012",
+        "nombre": "Cursos y Capacitacion",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102013",
+        "nombre": "Publicidad",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102014",
+        "nombre": "Obra Social",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102015",
+        "nombre": "Muebles y Utiles",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102016",
+        "nombre": "Gastos de Administración",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102017",
+        "nombre": "Intereses y Com. Bcra",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102018",
+        "nombre": "Mantenimiento de Inmueble",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102019",
+        "nombre": "Papeleria e Insumos",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102020",
+        "nombre": "Alquiler de equipos",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102021",
+        "nombre": "Hoteles y Comidas",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102022",
+        "nombre": "Rodados",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102023",
+        "nombre": "Mantenimiento Bs de Uso",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102024",
+        "nombre": "Internet",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102025",
+        "nombre": "Limpieza y Otros",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102026",
+        "nombre": "Regalos",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102027",
+        "nombre": "Insumos Taller",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102028",
+        "nombre": "Diferencia de Cambio",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      }
+    ],
+    "asientosManuales": [],
+    "retencionesPercepciones": [
+      {
+        "id": 1793988082220,
+        "fecha": "2026-09-04",
+        "impuesto": "IVA",
+        "tipo": "RETENCION",
+        "agente": "CUIT Agente: 30647227119",
+        "importe": 1538384.4
+      },
+      {
+        "id": 1793993443849,
+        "fecha": "2026-09-11",
+        "impuesto": "IVA",
+        "tipo": "PERCEPCION",
+        "agente": "CUIT: 30657864281 (Rég. 493)",
+        "importe": 2126.19
+      },
+      {
+        "id": 1794506438750,
+        "fecha": "2026-10-16",
+        "impuesto": "IVA",
+        "tipo": "RETENCION",
+        "agente": "30647227119 (Rég. 212)",
+        "importe": 1548439.2
+      },
+      {
+        "id": 1794506466772,
+        "fecha": "2026-10-13",
+        "impuesto": "IVA",
+        "tipo": "PERCEPCION",
+        "agente": "30657864281 (Rég. 493)",
+        "importe": 1551.27
+      }
+    ],
+    "retencionesIibb": [
+      {
+        "id": 1794619851907.749,
+        "fecha": "2026-10-13",
+        "tipo": "PERCEPCION",
+        "agente": "30657864281 (Comp. 7019-33692401)",
+        "importe": 2585.46
+      },
+      {
+        "id": 1794619851908.2825,
+        "fecha": "2026-10-16",
+        "tipo": "RETENCION",
+        "agente": "30647227119 (Comp. 1-1311)",
+        "importe": 230422.5
+      },
+      {
+        "id": 1794619851909.3474,
+        "fecha": "2026-10-01",
+        "tipo": "RETENCION BANCARIA",
+        "agente": "30500008454 (CBU 720173420000002036386)",
+        "importe": 232184.91
+      },
+      {
+        "id": 1794619851910.0776,
+        "fecha": "2026-10-01",
+        "tipo": "RETENCION BANCARIA",
+        "agente": "30500008454 (CBU 720173488000003000254)",
+        "importe": 143.88
+      }
+    ],
+    "iibbRegimen": "LOCAL",
+    "iibbAlicuota": 5,
+    "iibbCoeficiente": 1,
+    "iibbSaldoAnt": 4491.75,
+    "gananciasConfig": {
+      "anio": "2026",
+      "tipoSujeto": "PH",
+      "conyuge": false,
+      "hijos": 0,
+      "hijosIncapacitados": 0,
+      "tipoDedEspecial": "REL_DEP",
+      "vincularComprobantes3ra": false,
+      "rentas": {
+        "cat1Ingresos": 97286175,
+        "cat1Gastos": 17690427.11,
+        "cat2Ingresos": 0,
+        "cat2Gastos": 0,
+        "cat3IngresosManual": 0,
+        "cat3GastosManual": 0,
+        "cat4Ingresos": 13419038.77,
+        "cat4Gastos": 0
+      },
+      "deduccionesGenerales": [
+        {
+          "id": 1795458411624,
+          "tipoId": "prepaga",
+          "tipoLabel": "Cuotas Médico-Asistenciales (Prepaga)",
+          "descripcion": "Cuotas Médico-Asistenciales (Prepaga)",
+          "importe": 5520162.01
+        },
+        {
+          "id": 1795458569971,
+          "tipoId": "autonomos",
+          "tipoLabel": "Aportes Jubilatorios / Autónomos / Cajas Prof.",
+          "descripcion": "Autonomos",
+          "importe": 604120.01
+        }
+      ],
+      "pjMesCierre": "12",
+      "pjAnioCierre": "2026",
+      "vincularComprobantesPJ": true,
+      "pjIngresosManual": 0,
+      "pjCostosGastosManual": 0,
+      "pjAjustesImpositivos": 0,
+      "pjAjusteInflacion": 0,
+      "pjQuebrantosAnt": 0,
+      "pjDividendosDistribuidos": 0,
+      "retencionesSufridas": 5829778.5,
+      "percepcionesSufridas": 0,
+      "anticiposIngresados": 5276577.22,
+      "saldoFavorAnterior": 0
+    }
+  },
+  {
+    "id": 1793834763824,
+    "razonSocial": "MAQUINARIAS OLAVARRIA S.A.",
+    "cuit": "30709024635",
+    "condicionIva": "Responsable Inscripto",
+    "comprobantes": [
+      {
+        "id": 1793984809751,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-07-30",
+        "tipoCodigo": 63,
+        "tipoNombre": "LIQ A",
+        "pv": 1002,
+        "numero": 20119,
+        "cuit": "30500008454",
+        "razonSocial": "BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 69996,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 14699.16,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 69996,
+        "totalIva": 14699.16,
+        "total": 84695.16,
+        "cuentaNeto": "4102601",
+        "cuentaIva": "2102002",
+        "cuentaContrapartida": "1101200",
+        "moneda": "$",
+        "tipoCambio": 1
+      },
+      {
+        "id": 1793984809752,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-08-31",
+        "tipoCodigo": 63,
+        "tipoNombre": "LIQ A",
+        "pv": 1019,
+        "numero": 55252,
+        "cuit": "30500008454",
+        "razonSocial": "BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 69996,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 14699.16,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 69996,
+        "totalIva": 14699.16,
+        "total": 84695.16,
+        "cuentaNeto": "4102601",
+        "cuentaIva": "2102002",
+        "cuentaContrapartida": "1101200",
+        "moneda": "$",
+        "tipoCambio": 1
+      },
+      {
+        "id": 1793984809753,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-09-30",
+        "tipoCodigo": 63,
+        "tipoNombre": "LIQ A",
+        "pv": 1002,
+        "numero": 102079,
+        "cuit": "30500008454",
+        "razonSocial": "BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 69996,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 14699.16,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 69996,
+        "totalIva": 14699.16,
+        "total": 84695.16,
+        "cuentaNeto": "4102601",
+        "cuentaIva": "2102002",
+        "cuentaContrapartida": "1101200",
+        "moneda": "$",
+        "tipoCambio": 1
+      },
+      {
+        "id": 1793984809754,
+        "tipoOp": "COMPRA",
+        "fecha": "2026-10-31",
+        "tipoCodigo": 63,
+        "tipoNombre": "LIQ A",
+        "pv": 1002,
+        "numero": 121162,
+        "cuit": "30500008454",
+        "razonSocial": "BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA",
+        "neto105": 0,
+        "neto21": 69996,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 14699.16,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 69996,
+        "totalIva": 14699.16,
+        "total": 84695.16,
+        "cuentaNeto": "4102601",
+        "cuentaIva": "2102002",
+        "cuentaContrapartida": "1101200",
+        "moneda": "$",
+        "tipoCambio": 1
+      },
+      {
+        "id": 1793984844524,
+        "tipoOp": "VENTA",
+        "fecha": "2026-04-27",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 2,
+        "numero": 35,
+        "cuit": "30664056549",
+        "razonSocial": "SERVICIOS OLAVARRIA SA",
+        "neto105": 0,
+        "neto21": 500000,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 105000,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 500000,
+        "totalIva": 105000,
+        "total": 605000,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1102100",
+        "moneda": "$",
+        "tipoCambio": 1
+      },
+      {
+        "id": 1793984844525,
+        "tipoOp": "VENTA",
+        "fecha": "2026-09-16",
+        "tipoCodigo": 1,
+        "tipoNombre": "FC A",
+        "pv": 2,
+        "numero": 36,
+        "cuit": "30664056549",
+        "razonSocial": "SERVICIOS OLAVARRIA SA",
+        "neto105": 0,
+        "neto21": 2500000,
+        "neto27": 0,
+        "iva105": 0,
+        "iva21": 525000,
+        "iva27": 0,
+        "noGravado": 0,
+        "exento": 0,
+        "otrosTributos": 0,
+        "netoTotal": 2500000,
+        "totalIva": 525000,
+        "total": 3025000,
+        "cuentaNeto": "4101001",
+        "cuentaIva": "2102001",
+        "cuentaContrapartida": "1102100",
+        "moneda": "$",
+        "tipoCambio": 1
+      }
+    ],
+    "asientosManuales": [],
+    "planCuentas": [
+      {
+        "codigo": "1000000",
+        "nombre": "Activo",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1100000",
+        "nombre": "Activo Corriente",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1101000",
+        "nombre": "Caja y Bancos",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1101100",
+        "nombre": "Caja",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1101200",
+        "nombre": "Banco Santander Rio Cta. Cte.",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1101300",
+        "nombre": "Fondo Fijo",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1101400",
+        "nombre": "Valores a Depositar",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102000",
+        "nombre": "Créditos por Ventas",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102100",
+        "nombre": "Deudores Varios",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102150",
+        "nombre": "Deudores por Ventas",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1102200",
+        "nombre": "Documentos a Cobrar",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102300",
+        "nombre": "Deudores Morosos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1102400",
+        "nombre": "Deudores en Gestion Judicial",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103000",
+        "nombre": "Otros Créditos",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1103001",
+        "nombre": "Deudores Varios",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103006",
+        "nombre": "Percepciones IVA",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103100",
+        "nombre": "Retenciones Imp. a las Gcias.",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103200",
+        "nombre": "Imp. creditos compensable",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103300",
+        "nombre": "Accionistas",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103301",
+        "nombre": "Cuenta Particular Barbero",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103302",
+        "nombre": "Cuenta Particular Serv. Olavar",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103400",
+        "nombre": "IVA Saldo a Favor Art.24 2ºPar",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103401",
+        "nombre": "IVA Saldo a Favor Libre Dispon",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103500",
+        "nombre": "Retenciones Ing. Brutos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103501",
+        "nombre": "Retenc. SIRCREB Ing. Brutos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103600",
+        "nombre": "Anticipo Imp. a las Ganancias",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103700",
+        "nombre": "Percepciones Ing. Brutos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103800",
+        "nombre": "Saldo a Favor Ing. Brutos",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1103900",
+        "nombre": "Saldo a Favor Imp. a las Gcias",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1104000",
+        "nombre": "Inversiones",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1104100",
+        "nombre": "Fondos Comunes de Inversion",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1200000",
+        "nombre": "Activo No Corriente",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1201000",
+        "nombre": "Bienes de Uso",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1201100",
+        "nombre": "V.O. Maquinarias",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1201101",
+        "nombre": "Amort. Acum. Maquinarias",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1201200",
+        "nombre": "V.O. Equipos y Herramientas",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1201201",
+        "nombre": "Amort. Acum. Equipos y Herram",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1202000",
+        "nombre": "Activos Intangibles",
+        "tipo": "ACTIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "1202001",
+        "nombre": "Gastos de Organizacion",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "1202002",
+        "nombre": "Amort. Acum. Gs.de Organizacio",
+        "tipo": "ACTIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2000000",
+        "nombre": "Pasivo",
+        "tipo": "PASIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "2100000",
+        "nombre": "Pasivo Corriente",
+        "tipo": "PASIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "2101001",
+        "nombre": "Proveedores",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101200",
+        "nombre": "Prestamos comerciales",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101300",
+        "nombre": "Dividendos a Pagar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101900",
+        "nombre": "Otros Proveedores",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101951",
+        "nombre": "Honorarios Directores provisio",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2101999",
+        "nombre": "Otras Deudas",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102000",
+        "nombre": "Deudas Fiscales",
+        "tipo": "PASIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "2102001",
+        "nombre": "IVA Debito Fiscal",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102002",
+        "nombre": "IVA Credito Fiscal",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102003",
+        "nombre": "IVA a Pagar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102004",
+        "nombre": "IVA Saldo a Favor Libre Disp.",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102005",
+        "nombre": "IVA Saldo a Favor Art.24 2ºPar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102100",
+        "nombre": "Ingresos Brutos a pagar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102200",
+        "nombre": "Imp. a las Ganancias a pagar",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102201",
+        "nombre": "Ret. Imp. a las Ganancias",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2102300",
+        "nombre": "Provision Imp. a las Ganancias",
+        "tipo": "PASIVO",
+        "imputable": true
+      },
+      {
+        "codigo": "2110000",
+        "nombre": "Deudas Comerciales",
+        "tipo": "PASIVO",
+        "imputable": false
+      },
+      {
+        "codigo": "3000000",
+        "nombre": "Patrimonio Neto",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": false
+      },
+      {
+        "codigo": "3100000",
+        "nombre": "Aportes de los propietarios",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": false
+      },
+      {
+        "codigo": "3101001",
+        "nombre": "Capital Social",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3101002",
+        "nombre": "Aportes Irrevocables fut. susc",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3101003",
+        "nombre": "Otros Ajustes",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102000",
+        "nombre": "Resultados Acumulados",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": false
+      },
+      {
+        "codigo": "3102001",
+        "nombre": "Reserva Legal",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102002",
+        "nombre": "Otras Reservas",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102100",
+        "nombre": "Resultados Diferidos",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102200",
+        "nombre": "Resultados No Asignados",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102300",
+        "nombre": "Ajustes Rdos. Ejerc. Anteriore",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "3102400",
+        "nombre": "Resultado del Ejercicio",
+        "tipo": "PATRIMONIO NETO",
+        "imputable": true
+      },
+      {
+        "codigo": "4000000",
+        "nombre": "Resultados",
+        "tipo": "RESULTADOS",
+        "imputable": false
+      },
+      {
+        "codigo": "4101000",
+        "nombre": "Resultados Positivos",
+        "tipo": "RESULTADOS",
+        "imputable": false
+      },
+      {
+        "codigo": "4101001",
+        "nombre": "Locacion de Bienes",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102000",
+        "nombre": "Resultados Negativos",
+        "tipo": "RESULTADOS",
+        "imputable": false
+      },
+      {
+        "codigo": "4102001",
+        "nombre": "Costo de Locaciones de Bienes",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102050",
+        "nombre": "Reparaciones",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102051",
+        "nombre": "Repuestos",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102100",
+        "nombre": "Imprentas y Papeleria",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102101",
+        "nombre": "Fletes y Correspondencia",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102102",
+        "nombre": "Honorarios",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102103",
+        "nombre": "Telefonia",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102104",
+        "nombre": "Seguros",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102200",
+        "nombre": "Publicidad",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102300",
+        "nombre": "Ingresos Brutos",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102301",
+        "nombre": "Impuestos y Tasas Municipales",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102302",
+        "nombre": "Imp. sobre Creditos Bancarios",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102303",
+        "nombre": "Imp. sobre Debitos Bancarios",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102400",
+        "nombre": "Depreciaciones del Ejercicio",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102500",
+        "nombre": "Otros Gastos",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102600",
+        "nombre": "Rdos. Financ y Tcia. (Inc REI)",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102601",
+        "nombre": "Comisiones e Intereses Bancari",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102602",
+        "nombre": "Diferencias de Cambio",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102603",
+        "nombre": "Rdo.por Exposición a Inflación",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102700",
+        "nombre": "Otros Ingresos y Egresos",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      },
+      {
+        "codigo": "4102800",
+        "nombre": "Impuesto a las Ganancias",
+        "tipo": "RESULTADOS",
+        "imputable": true
+      }
+    ],
+    "retencionesPercepciones": [
+      {
+        "id": 1794620023432,
+        "fecha": "2026-10-29",
+        "impuesto": "IVA",
+        "tipo": "PERCEPCION",
+        "agente": "30500008454 (Rég. 493)",
+        "importe": 2070
+      },
+      {
+        "id": 1794621016051,
+        "fecha": "2026-09-29",
+        "impuesto": "IVA",
+        "tipo": "PERCEPCION",
+        "agente": "30500008454 (Rég. 493)",
+        "importe": 2070
+      }
+    ],
+    "retencionesIibb": [],
+    "iibbRegimen": "LOCAL",
+    "iibbAlicuota": 3,
+    "iibbCoeficiente": 1,
+    "iibbSaldoAnt": 0,
+    "gananciasConfig": {
+      "anio": "2026",
+      "tipoSujeto": "PJ",
+      "conyuge": false,
+      "hijos": 0,
+      "hijosIncapacitados": 0,
+      "tipoDedEspecial": "AUTONOMO",
+      "vincularComprobantes3ra": true,
+      "rentas": {
+        "cat1Ingresos": 0,
+        "cat1Gastos": 0,
+        "cat2Ingresos": 0,
+        "cat2Gastos": 0,
+        "cat3IngresosManual": 0,
+        "cat3GastosManual": 0,
+        "cat4Ingresos": 0,
+        "cat4Gastos": 0
+      },
+      "deduccionesGenerales": [],
+      "pjMesCierre": "06",
+      "pjAnioCierre": "2027",
+      "vincularComprobantesPJ": true,
+      "pjIngresosManual": 0,
+      "pjCostosGastosManual": 0,
+      "pjAjustesImpositivos": 0,
+      "pjAjusteInflacion": 0,
+      "pjQuebrantosAnt": 0,
+      "pjDividendosDistribuidos": 0,
+      "retencionesSufridas": 0,
+      "percepcionesSufridas": 0,
+      "anticiposIngresados": 0,
+      "saldoFavorAnterior": 0
+    }
+  }
+]

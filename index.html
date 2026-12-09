@@ -1412,8 +1412,7 @@
         let iibbMes = "10";
         let iibbAnio = "2026";
 
-        let saldoTecnicoAnt = 0;
-        let saldoLibreDispAnt = 0;
+        // Saldos anteriores almacenados por empresa y período (YYYY-MM)
 
         let ordenComprobantes = { campo: 'fecha', asc: false };
         let ordenRetenciones = { campo: 'fecha', asc: false };
@@ -1429,6 +1428,8 @@
                 iibbAlicuota: 3.0,
                 iibbCoeficiente: 1.0000,
                 iibbSaldoAnt: 0,
+                iibbSaldosPorPeriodo: {},
+                ivaSaldosPorPeriodo: {},
                 comprobantes: [],
                 asientosManuales: [],
                 retencionesPercepciones: [],
@@ -1474,6 +1475,54 @@
             renderizarVista();
         };
 
+        function obtenerSaldosIvaPeriodo(emp, mes = impositivoMes, anio = impositivoAnio) {
+            if (!emp.ivaSaldosPorPeriodo || typeof emp.ivaSaldosPorPeriodo !== 'object') {
+                emp.ivaSaldosPorPeriodo = {};
+            }
+            const clave = `${anio}-${String(mes).padStart(2, '0')}`;
+            const reg = emp.ivaSaldosPorPeriodo[clave] || { tecnico: 0, libreDisp: 0 };
+            return {
+                tecnico: Number(reg.tecnico) || 0,
+                libreDisp: Number(reg.libreDisp) || 0
+            };
+        }
+
+        function actualizarSaldoIvaPeriodo(campo, valorRaw, mes = impositivoMes, anio = impositivoAnio) {
+            const emp = obtenerEmpresaActual();
+            if (!emp.ivaSaldosPorPeriodo || typeof emp.ivaSaldosPorPeriodo !== 'object') {
+                emp.ivaSaldosPorPeriodo = {};
+            }
+            const clave = `${anio}-${String(mes).padStart(2, '0')}`;
+            if (!emp.ivaSaldosPorPeriodo[clave]) {
+                emp.ivaSaldosPorPeriodo[clave] = { tecnico: 0, libreDisp: 0 };
+            }
+            emp.ivaSaldosPorPeriodo[clave][campo] = parsearNumeroAr(valorRaw);
+            guardarEnLocalStorage();
+            renderizarVista();
+        }
+
+        function obtenerSaldoIibbPeriodo(emp, mes = iibbMes, anio = iibbAnio) {
+            if (!emp.iibbSaldosPorPeriodo || typeof emp.iibbSaldosPorPeriodo !== 'object') {
+                emp.iibbSaldosPorPeriodo = {};
+            }
+            const clave = `${anio}-${String(mes).padStart(2, '0')}`;
+            if (emp.iibbSaldosPorPeriodo[clave] !== undefined) {
+                return Number(emp.iibbSaldosPorPeriodo[clave]) || 0;
+            }
+            return 0;
+        }
+
+        function actualizarSaldoIibbPeriodo(valorRaw, mes = iibbMes, anio = iibbAnio) {
+            const emp = obtenerEmpresaActual();
+            if (!emp.iibbSaldosPorPeriodo || typeof emp.iibbSaldosPorPeriodo !== 'object') {
+                emp.iibbSaldosPorPeriodo = {};
+            }
+            const clave = `${anio}-${String(mes).padStart(2, '0')}`;
+            emp.iibbSaldosPorPeriodo[clave] = parsearNumeroAr(valorRaw);
+            guardarEnLocalStorage();
+            renderizarVista();
+        }
+
         function normalizarEstructuraEmpresa(emp) {
             if (!emp || typeof emp !== 'object') return null;
             if (!emp.razonSocial) emp.razonSocial = "EMPRESA SIN NOMBRE";
@@ -1488,6 +1537,13 @@
             if (typeof emp.iibbAlicuota !== 'number' || isNaN(emp.iibbAlicuota)) emp.iibbAlicuota = parseFloat(emp.iibbAlicuota) || 3.0;
             if (typeof emp.iibbCoeficiente !== 'number' || isNaN(emp.iibbCoeficiente)) emp.iibbCoeficiente = parseFloat(emp.iibbCoeficiente) || 1.0000;
             if (typeof emp.iibbSaldoAnt !== 'number' || isNaN(emp.iibbSaldoAnt)) emp.iibbSaldoAnt = parseFloat(emp.iibbSaldoAnt) || 0;
+            if (!emp.ivaSaldosPorPeriodo || typeof emp.ivaSaldosPorPeriodo !== 'object') emp.ivaSaldosPorPeriodo = {};
+            if (!emp.iibbSaldosPorPeriodo || typeof emp.iibbSaldosPorPeriodo !== 'object') {
+                emp.iibbSaldosPorPeriodo = {};
+                if (emp.iibbSaldoAnt !== 0) {
+                    emp.iibbSaldosPorPeriodo[`${iibbAnio}-${String(iibbMes).padStart(2, '0')}`] = emp.iibbSaldoAnt;
+                }
+            }
 
             if (!emp.gananciasConfig || typeof emp.gananciasConfig !== 'object') {
                 emp.gananciasConfig = obtenerConfigGananciasDefault();
@@ -1542,6 +1598,8 @@
                     iibbAlicuota: 3.0,
                     iibbCoeficiente: 1.0000,
                     iibbSaldoAnt: 0,
+                    iibbSaldosPorPeriodo: {},
+                    ivaSaldosPorPeriodo: {},
                     comprobantes: [],
                     asientosManuales: [],
                     retencionesPercepciones: [],
@@ -1720,6 +1778,8 @@
                 iibbAlicuota: 3.0,
                 iibbCoeficiente: 1.0000,
                 iibbSaldoAnt: 0,
+                iibbSaldosPorPeriodo: {},
+                ivaSaldosPorPeriodo: {},
                 comprobantes: [],
                 asientosManuales: [],
                 retencionesPercepciones: [],
@@ -2054,13 +2114,17 @@
                 if (r.tipo === 'PERCEPCION') percIva += Number(r.importe) || 0;
             });
 
-            const saldoTecnicoNeto = (ivaDebito - ivaCredito) - saldoTecnicoAnt;
+            const saldosAnt = obtenerSaldosIvaPeriodo(emp, mes, anio);
+            const saldoTecnicoAntPeriodo = saldosAnt.tecnico;
+            const saldoLibreDispAntPeriodo = saldosAnt.libreDisp;
+
+            const saldoTecnicoNeto = (ivaDebito - ivaCredito) - saldoTecnicoAntPeriodo;
             let saldoFinal = 0;
             let aPagar = false;
             let etiqueta = "";
 
             if (saldoTecnicoNeto > 0) {
-                const netoDirecto = saldoTecnicoNeto - retIva - percIva - saldoLibreDispAnt;
+                const netoDirecto = saldoTecnicoNeto - retIva - percIva - saldoLibreDispAntPeriodo;
                 if (netoDirecto >= 0) {
                     saldoFinal = netoDirecto;
                     aPagar = true;
@@ -2071,7 +2135,7 @@
                     etiqueta = "SALDO DE LIBRE DISPONIBILIDAD";
                 }
             } else {
-                saldoFinal = Math.abs(saldoTecnicoNeto) + retIva + percIva + saldoLibreDispAnt;
+                saldoFinal = Math.abs(saldoTecnicoNeto) + retIva + percIva + saldoLibreDispAntPeriodo;
                 aPagar = false;
                 etiqueta = "SALDO A FAVOR / LIBRE DISPONIBILIDAD";
             }
@@ -2082,6 +2146,8 @@
                 ivaCredito,
                 retIva,
                 percIva,
+                saldoTecnicoAnt: saldoTecnicoAntPeriodo,
+                saldoLibreDispAnt: saldoLibreDispAntPeriodo,
                 saldoTecnicoNeto,
                 saldoFinal,
                 aPagar,
@@ -2104,7 +2170,7 @@
 
             const coeficiente = Number(emp.iibbCoeficiente) || 1;
             const alicuota = Number(emp.iibbAlicuota) || 0;
-            const saldoAnt = Number(emp.iibbSaldoAnt) || 0;
+            const saldoAnt = obtenerSaldoIibbPeriodo(emp, mes, anio);
 
             const baseImponibleJurisdiccion = emp.iibbRegimen === 'CONVENIO'
                 ? baseImponibleTotalVentas * coeficiente
@@ -3433,11 +3499,11 @@
                 { concepto: "Fecha Vencimiento IVA", valor: `${vtoIva.fechaFormateada} (${vtoIva.badge})` },
                 { concepto: "IVA Débito Fiscal", valor: fmtMoneda(liq.ivaDebito) },
                 { concepto: "IVA Crédito Fiscal", valor: fmtMoneda(liq.ivaCredito) },
-                { concepto: "Saldo Técnico Anterior", valor: fmtMoneda(saldoTecnicoAnt) },
+                { concepto: "Saldo Técnico Anterior", valor: fmtMoneda(liq.saldoTecnicoAnt) },
                 { concepto: "Saldo Técnico Neto", valor: fmtMoneda(liq.saldoTecnicoNeto) },
                 { concepto: "Retenciones IVA", valor: fmtMoneda(liq.retIva) },
                 { concepto: "Percepciones IVA", valor: fmtMoneda(liq.percIva) },
-                { concepto: "Saldo Libre Disp. Anterior", valor: fmtMoneda(saldoLibreDispAnt) },
+                { concepto: "Saldo Libre Disp. Anterior", valor: fmtMoneda(liq.saldoLibreDispAnt) },
                 { concepto: liq.etiqueta, valor: fmtMoneda(liq.saldoFinal) }
             ];
 
@@ -3521,12 +3587,12 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-blue-50 p-3.5 sm:p-4 rounded-xl border border-blue-200">
                             <div>
-                                <label class="block text-xs font-bold text-blue-900 uppercase mb-1">Saldo Técnico a Favor Período Anterior ($)</label>
-                                <input type="text" inputmode="decimal" value="${fmtMoneda(saldoTecnicoAnt)}" onchange="saldoTecnicoAnt=parsearNumeroAr(this.value); renderizarVista();" class="w-full border rounded p-2 text-sm font-bold text-blue-900 bg-white num-row">
+                                <label class="block text-xs font-bold text-blue-900 uppercase mb-1">Saldo Técnico a Favor Período Anterior (${impositivoMes}/${impositivoAnio}) ($)</label>
+                                <input type="text" inputmode="decimal" value="${fmtMoneda(liq.saldoTecnicoAnt)}" onchange="actualizarSaldoIvaPeriodo('tecnico', this.value)" class="w-full border rounded p-2 text-sm font-bold text-blue-900 bg-white num-row">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-blue-900 uppercase mb-1">Saldo Libre Disponibilidad Período Ant. ($)</label>
-                                <input type="text" inputmode="decimal" value="${fmtMoneda(saldoLibreDispAnt)}" onchange="saldoLibreDispAnt=parsearNumeroAr(this.value); renderizarVista();" class="w-full border rounded p-2 text-sm font-bold text-blue-900 bg-white num-row">
+                                <label class="block text-xs font-bold text-blue-900 uppercase mb-1">Saldo Libre Disponibilidad Período Ant. (${impositivoMes}/${impositivoAnio}) ($)</label>
+                                <input type="text" inputmode="decimal" value="${fmtMoneda(liq.saldoLibreDispAnt)}" onchange="actualizarSaldoIvaPeriodo('libreDisp', this.value)" class="w-full border rounded p-2 text-sm font-bold text-blue-900 bg-white num-row">
                             </div>
                         </div>
 
@@ -3534,13 +3600,13 @@
                             <div class="space-y-2">
                                 <div class="flex justify-between gap-2"><span>IVA Débito Fiscal:</span><span class="font-bold num-row">$ ${fmtMoneda(liq.ivaDebito)}</span></div>
                                 <div class="flex justify-between gap-2"><span>IVA Crédito Fiscal:</span><span class="font-bold text-red-600 num-row">- $ ${fmtMoneda(liq.ivaCredito)}</span></div>
-                                <div class="flex justify-between gap-2 border-b pb-1"><span>Saldo Técnico Anterior:</span><span class="font-bold text-red-600 num-row">- $ ${fmtMoneda(saldoTecnicoAnt)}</span></div>
+                                <div class="flex justify-between gap-2 border-b pb-1"><span>Saldo Técnico Anterior:</span><span class="font-bold text-red-600 num-row">- $ ${fmtMoneda(liq.saldoTecnicoAnt)}</span></div>
                                 <div class="flex justify-between gap-2 pt-1"><span class="font-bold">Saldo Técnico Neto:</span><span class="font-bold num-row">$ ${fmtMoneda(liq.saldoTecnicoNeto)}</span></div>
                             </div>
                             <div class="space-y-2">
                                 <div class="flex justify-between gap-2"><span>Retenciones:</span><span class="font-bold text-blue-700 num-row">$ ${fmtMoneda(liq.retIva)}</span></div>
                                 <div class="flex justify-between gap-2"><span>Percepciones:</span><span class="font-bold text-purple-700 num-row">$ ${fmtMoneda(liq.percIva)}</span></div>
-                                <div class="flex justify-between gap-2 border-b pb-1"><span>Saldo Libre Disp. Anterior:</span><span class="font-bold text-red-600 num-row">$ ${fmtMoneda(saldoLibreDispAnt)}</span></div>
+                                <div class="flex justify-between gap-2 border-b pb-1"><span>Saldo Libre Disp. Anterior:</span><span class="font-bold text-red-600 num-row">$ ${fmtMoneda(liq.saldoLibreDispAnt)}</span></div>
                                 <div class="flex justify-between gap-2 pt-1 font-black text-blue-900"><span>${liq.etiqueta}:</span><span class="num-row">$ ${fmtMoneda(liq.saldoFinal)}</span></div>
                             </div>
                         </div>
@@ -3853,7 +3919,8 @@
                 else if (r.tipo === 'RETENCION BANCARIA' || r.tipo === 'DEVOLUCION BANCARIA') totalBancariasIibb += r.importe;
             });
 
-            const totalDeducciones = totalRetencionesIibb + totalPercepcionesIibb + totalBancariasIibb + emp.iibbSaldoAnt;
+            const saldoAntIibbPeriodo = obtenerSaldoIibbPeriodo(emp, iibbMes, iibbAnio);
+            const totalDeducciones = totalRetencionesIibb + totalPercepcionesIibb + totalBancariasIibb + saldoAntIibbPeriodo;
             const resultadoLiquidacion = impuestoDeterminado - totalDeducciones;
 
             const aPagarIibb = resultadoLiquidacion >= 0;
@@ -3901,7 +3968,7 @@
                 { concepto: "Retenciones IIBB", valor: fmtMoneda(totalRetencionesIibb) },
                 { concepto: "Percepciones IIBB", valor: fmtMoneda(totalPercepcionesIibb) },
                 { concepto: "Retenciones / Dev. Bancarias", valor: fmtMoneda(totalBancariasIibb) },
-                { concepto: "Saldo a Favor Anterior", valor: fmtMoneda(emp.iibbSaldoAnt) },
+                { concepto: "Saldo a Favor Anterior", valor: fmtMoneda(saldoAntIibbPeriodo) },
                 { concepto: etiquetaSaldoIibb, valor: fmtMoneda(montoResultadoAbs) }
             ];
 
@@ -3981,8 +4048,8 @@
                             </div>
                             ` : `<div></div>`}
                             <div>
-                                <label class="block text-xs font-bold text-amber-900 uppercase mb-1">Saldo a Favor Período Anterior ($)</label>
-                                <input type="text" inputmode="decimal" value="${fmtMoneda(emp.iibbSaldoAnt)}" onchange="emp.iibbSaldoAnt=parsearNumeroAr(this.value); guardarEnLocalStorage(); renderizarVista();" class="w-full border rounded p-2 text-sm font-bold text-amber-900 bg-white num-row">
+                                <label class="block text-xs font-bold text-amber-900 uppercase mb-1">Saldo a Favor Período Anterior (${iibbMes}/${iibbAnio}) ($)</label>
+                                <input type="text" inputmode="decimal" value="${fmtMoneda(saldoAntIibbPeriodo)}" onchange="actualizarSaldoIibbPeriodo(this.value)" class="w-full border rounded p-2 text-sm font-bold text-amber-900 bg-white num-row">
                             </div>
                         </div>
 
@@ -3999,7 +4066,7 @@
                                 <div class="flex justify-between gap-2"><span>Retenciones IIBB del Período:</span><span class="font-bold text-blue-700 num-row">$ ${fmtMoneda(totalRetencionesIibb)}</span></div>
                                 <div class="flex justify-between gap-2"><span>Percepciones IIBB del Período:</span><span class="font-bold text-purple-700 num-row">$ ${fmtMoneda(totalPercepcionesIibb)}</span></div>
                                 <div class="flex justify-between gap-2"><span>Retenciones / Dev. Bancarias IIBB:</span><span class="font-bold text-teal-700 num-row">$ ${fmtMoneda(totalBancariasIibb)}</span></div>
-                                <div class="flex justify-between gap-2 border-b pb-1"><span>Saldo a Favor Período Anterior:</span><span class="font-bold text-red-600 num-row">$ ${fmtMoneda(emp.iibbSaldoAnt)}</span></div>
+                                <div class="flex justify-between gap-2 border-b pb-1"><span>Saldo a Favor Período Anterior:</span><span class="font-bold text-red-600 num-row">$ ${fmtMoneda(saldoAntIibbPeriodo)}</span></div>
                                 <div class="flex justify-between gap-2 pt-1 font-black ${aPagarIibb ? 'text-amber-800' : 'text-emerald-700'}"><span>${etiquetaSaldoIibb}:</span><span class="num-row">$ ${fmtMoneda(montoResultadoAbs)}</span></div>
                             </div>
                         </div>
