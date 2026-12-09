@@ -319,6 +319,33 @@
         let driveFileId = null;
         let dashChartInstance = null;
 
+        function obtenerPeriodoDesdeFecha(fechaStr) {
+            if (!fechaStr) return "";
+            const p = String(fechaStr).split('-');
+            if (p.length >= 2 && p[0].length === 4 && p[1].length >= 2) {
+                return `${p[0]}-${p[1].padStart(2, '0')}`;
+            }
+            return "";
+        }
+
+        function obtenerPeriodoComputo(c) {
+            if (c && c.tipoOp === 'COMPRA' && c.periodoComputo && /^\d{4}-\d{2}$/.test(c.periodoComputo)) {
+                return c.periodoComputo;
+            }
+            return obtenerPeriodoDesdeFecha(c ? c.fecha : "");
+        }
+
+        function actualizarPeriodoComputoComprobante(id, nuevoPeriodo) {
+            const emp = obtenerEmpresaActual();
+            const comp = emp.comprobantes.find(c => c.id === id);
+            if (comp && comp.tipoOp === 'COMPRA') {
+                const limpio = String(nuevoPeriodo || '').trim();
+                comp.periodoComputo = /^\d{4}-\d{2}$/.test(limpio) ? limpio : obtenerPeriodoDesdeFecha(comp.fecha);
+                guardarEnLocalStorage();
+                renderizarVista();
+            }
+        }
+
         function fmtMoneda(val, decimales = 2) {
             const num = Number(val) || 0;
             const neg = num < 0 ? '-' : '';
@@ -1157,8 +1184,9 @@
 
             const comprobantesFiltrados = emp.comprobantes.filter(c => {
                 if (c.tipoOp !== libroIvaModo) return false;
-                const partes = (c.fecha || '').split('-');
-                if (partes.length === 3) {
+                const per = obtenerPeriodoComputo(c);
+                const partes = per.split('-');
+                if (partes.length === 2) {
                     return (partes[1] === filtroMesIva && partes[0] === filtroAnioIva);
                 }
                 return true;
@@ -1558,6 +1586,11 @@
 
             emp.comprobantes.forEach(c => {
                 if (!c.fecha) c.fecha = "";
+                if (c.tipoOp === 'COMPRA') {
+                    if (!c.periodoComputo || !/^\d{4}-\d{2}$/.test(c.periodoComputo)) {
+                        c.periodoComputo = obtenerPeriodoDesdeFecha(c.fecha);
+                    }
+                }
                 c.neto105 = Number(c.neto105) || 0;
                 c.neto21 = Number(c.neto21) || 0;
                 c.neto27 = Number(c.neto27) || 0;
@@ -1981,7 +2014,9 @@
 
                         emp.comprobantes.push({
                             id: Date.now() + idx,
-                            tipoOp, fecha, tipoCodigo,
+                            tipoOp, fecha,
+                            periodoComputo: tipoOp === 'COMPRA' ? obtenerPeriodoDesdeFecha(fecha) : undefined,
+                            tipoCodigo,
                             tipoNombre: TIPOS_COMPROBANTE_ARCA[tipoCodigo] || `TC ${tipoCodigo}`,
                             pv, numero, cuit, razonSocial,
                             neto105, neto21, neto27, iva105, iva21, iva27,
@@ -2097,9 +2132,10 @@
             });
 
             const compsPeriodo = (emp.comprobantes || []).filter(c => {
-                if (!c.fecha) return false;
-                const partes = c.fecha.split('-');
-                return (partes.length === 3 && partes[1] === mes && partes[0] === anio);
+                const per = obtenerPeriodoComputo(c);
+                if (!per) return false;
+                const partes = per.split('-');
+                return (partes.length === 2 && partes[1] === mes && partes[0] === anio);
             });
 
             let ivaDebito = 0, ivaCredito = 0;
@@ -2743,7 +2779,8 @@
 
             let listaComps = [...emp.comprobantes];
             listaComps.sort((a, b) => {
-                let vA = a[ordenComprobantes.campo], vB = b[ordenComprobantes.campo];
+                let vA = ordenComprobantes.campo === 'periodoComputo' ? obtenerPeriodoComputo(a) : a[ordenComprobantes.campo];
+                let vB = ordenComprobantes.campo === 'periodoComputo' ? obtenerPeriodoComputo(b) : b[ordenComprobantes.campo];
                 if (typeof vA === 'string') { vA = vA.toLowerCase(); vB = vB.toLowerCase(); }
                 return vA < vB ? (ordenComprobantes.asc ? -1 : 1) : (vA > vB ? (ordenComprobantes.asc ? 1 : -1) : 0);
             });
@@ -2751,10 +2788,20 @@
 
             let filas = listaComps.map(c => {
                 const optionsCuenta = cuentasImputables.map(pc => `<option value="${pc.codigo}" ${c.cuentaNeto === pc.codigo ? 'selected' : ''}>${pc.codigo} - ${pc.nombre}</option>`).join('');
+                const perComputo = obtenerPeriodoComputo(c);
+                const perFecha = obtenerPeriodoDesdeFecha(c.fecha);
+                const esDiferido = c.tipoOp === 'COMPRA' && perComputo && perFecha && perComputo !== perFecha;
+                const celdaPeriodo = c.tipoOp === 'COMPRA'
+                    ? `<div class="flex flex-col items-start">
+                           <input type="month" value="${perComputo}" onchange="actualizarPeriodoComputoComprobante(${c.id}, this.value)" class="text-xs border ${esDiferido ? 'border-amber-400 bg-amber-50 text-amber-900' : 'border-gray-300 bg-white text-gray-800'} rounded px-1.5 py-1 font-bold num-row" title="Período fiscal de cómputo en Libro IVA Compras y DDJJ IVA">
+                           ${esDiferido ? `<span class="text-[10px] font-bold text-amber-700 mt-0.5">Diferido (Fec: ${perFecha.split('-').reverse().join('/')})</span>` : ''}
+                       </div>`
+                    : `<span class="text-xs font-semibold text-gray-500 num-row">${perFecha ? perFecha.split('-').reverse().join('/') : '-'}</span>`;
                 return `
                     <tr class="hover:bg-gray-50 text-xs sm:text-sm">
                         <td class="px-3 py-2.5 font-bold whitespace-nowrap ${c.tipoOp === 'VENTA' ? 'text-green-600' : 'text-red-600'}">${c.tipoOp}</td>
                         <td class="px-3 py-2.5 num-row">${formatearFechaAr(c.fecha)}</td>
+                        <td class="px-3 py-2.5 whitespace-nowrap">${celdaPeriodo}</td>
                         <td class="px-3 py-2.5 font-semibold whitespace-nowrap">${c.tipoNombre}</td>
                         <td class="px-3 py-2.5 font-mono num-row">${String(c.pv).padStart(4,'0')}-${String(c.numero).padStart(8,'0')}</td>
                         <td class="px-3 py-2.5 min-w-[160px]">${c.razonSocial}<br><span class="text-[11px] text-gray-400 num-row">CUIT: ${c.cuit}</span></td>
@@ -2776,6 +2823,7 @@
                                 <tr>
                                     <th class="p-3 cursor-pointer" onclick="ordenarComprobantesPor('tipoOp')">OP.${arrowComp('tipoOp')}</th>
                                     <th class="p-3 cursor-pointer" onclick="ordenarComprobantesPor('fecha')">FECHA${arrowComp('fecha')}</th>
+                                    <th class="p-3 cursor-pointer" onclick="ordenarComprobantesPor('periodoComputo')">PERÍODO DDJJ${arrowComp('periodoComputo')}</th>
                                     <th class="p-3 cursor-pointer" onclick="ordenarComprobantesPor('tipoNombre')">TIPO${arrowComp('tipoNombre')}</th>
                                     <th class="p-3 cursor-pointer" onclick="ordenarComprobantesPor('numero')">NÚMERO${arrowComp('numero')}</th>
                                     <th class="p-3 cursor-pointer" onclick="ordenarComprobantesPor('razonSocial')">PROVEEDOR / CLIENTE${arrowComp('razonSocial')}</th>
@@ -2786,7 +2834,7 @@
                                     <th class="p-3 text-center">ACCIÓN</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y">${filas || `<tr><td colspan="10" class="text-center py-6 text-gray-400">Sin comprobantes cargados.</td></tr>`}</tbody>
+                            <tbody class="divide-y">${filas || `<tr><td colspan="11" class="text-center py-6 text-gray-400">Sin comprobantes cargados.</td></tr>`}</tbody>
                         </table>
                     </div>
                 </div>
@@ -2904,8 +2952,9 @@
             const emp = obtenerEmpresaActual();
             const comprobantesFiltrados = emp.comprobantes.filter(c => {
                 if (c.tipoOp !== libroIvaModo) return false;
-                const partes = c.fecha.split('-');
-                if (partes.length === 3) {
+                const per = obtenerPeriodoComputo(c);
+                const partes = per.split('-');
+                if (partes.length === 2) {
                     return (partes[1] === filtroMesIva && partes[0] === filtroAnioIva);
                 }
                 return true;
