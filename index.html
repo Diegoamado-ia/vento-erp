@@ -319,18 +319,65 @@
         let driveFileId = null;
         let dashChartInstance = null;
 
+        function normalizarPeriodoMmYy(periodoStr) {
+            if (!periodoStr) return "";
+            const s = String(periodoStr).trim();
+            // Formato mm/yy
+            let m = s.match(/^(\d{1,2})\/(\d{2})$/);
+            if (m) {
+                const mm = parseInt(m[1], 10);
+                if (mm >= 1 && mm <= 12) {
+                    return `${String(mm).padStart(2, '0')}/${m[2]}`;
+                }
+            }
+            // Formato mm/yyyy
+            m = s.match(/^(\d{1,2})\/(\d{4})$/);
+            if (m) {
+                const mm = parseInt(m[1], 10);
+                if (mm >= 1 && mm <= 12) {
+                    return `${String(mm).padStart(2, '0')}/${m[2].slice(-2)}`;
+                }
+            }
+            // Formato yyyy-mm
+            m = s.match(/^(\d{4})-(\d{1,2})$/);
+            if (m) {
+                const mm = parseInt(m[2], 10);
+                if (mm >= 1 && mm <= 12) {
+                    return `${String(mm).padStart(2, '0')}/${m[1].slice(-2)}`;
+                }
+            }
+            return "";
+        }
+
         function obtenerPeriodoDesdeFecha(fechaStr) {
             if (!fechaStr) return "";
-            const p = String(fechaStr).split('-');
-            if (p.length >= 2 && p[0].length === 4 && p[1].length >= 2) {
-                return `${p[0]}-${p[1].padStart(2, '0')}`;
+            const s = String(fechaStr).trim().split('T')[0].split(' ')[0];
+            if (s.includes('-')) {
+                const p = s.split('-');
+                if (p.length >= 2 && p[0].length === 4) {
+                    const mm = parseInt(p[1], 10);
+                    if (mm >= 1 && mm <= 12) {
+                        return `${String(mm).padStart(2, '0')}/${p[0].slice(-2)}`;
+                    }
+                }
+            }
+            if (s.includes('/')) {
+                const p = s.split('/');
+                if (p.length >= 3) {
+                    const mm = parseInt(p[1], 10);
+                    const yy = p[2].length === 4 ? p[2].slice(-2) : p[2].padStart(2, '0').slice(-2);
+                    if (mm >= 1 && mm <= 12) {
+                        return `${String(mm).padStart(2, '0')}/${yy}`;
+                    }
+                }
             }
             return "";
         }
 
         function obtenerPeriodoComputo(c) {
-            if (c && c.tipoOp === 'COMPRA' && c.periodoComputo && /^\d{4}-\d{2}$/.test(c.periodoComputo)) {
-                return c.periodoComputo;
+            if (c && c.tipoOp === 'COMPRA' && c.periodoComputo) {
+                const norm = normalizarPeriodoMmYy(c.periodoComputo);
+                if (norm) return norm;
             }
             return obtenerPeriodoDesdeFecha(c ? c.fecha : "");
         }
@@ -339,8 +386,8 @@
             const emp = obtenerEmpresaActual();
             const comp = emp.comprobantes.find(c => c.id === id);
             if (comp && comp.tipoOp === 'COMPRA') {
-                const limpio = String(nuevoPeriodo || '').trim();
-                comp.periodoComputo = /^\d{4}-\d{2}$/.test(limpio) ? limpio : obtenerPeriodoDesdeFecha(comp.fecha);
+                const norm = normalizarPeriodoMmYy(nuevoPeriodo);
+                comp.periodoComputo = norm || obtenerPeriodoDesdeFecha(comp.fecha);
                 guardarEnLocalStorage();
                 renderizarVista();
             }
@@ -1182,12 +1229,12 @@
             const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
             const emp = obtenerEmpresaActual();
 
+            const objetivoMmYyIva = `${String(filtroMesIva).padStart(2, '0')}/${String(filtroAnioIva).slice(-2)}`;
             const comprobantesFiltrados = emp.comprobantes.filter(c => {
                 if (c.tipoOp !== libroIvaModo) return false;
                 const per = obtenerPeriodoComputo(c);
-                const partes = per.split('-');
-                if (partes.length === 2) {
-                    return (partes[1] === filtroMesIva && partes[0] === filtroAnioIva);
+                if (per) {
+                    return per === objetivoMmYyIva;
                 }
                 return true;
             }).sort((a, b) => {
@@ -1587,9 +1634,8 @@
             emp.comprobantes.forEach(c => {
                 if (!c.fecha) c.fecha = "";
                 if (c.tipoOp === 'COMPRA') {
-                    if (!c.periodoComputo || !/^\d{4}-\d{2}$/.test(c.periodoComputo)) {
-                        c.periodoComputo = obtenerPeriodoDesdeFecha(c.fecha);
-                    }
+                    const normPer = normalizarPeriodoMmYy(c.periodoComputo);
+                    c.periodoComputo = normPer || obtenerPeriodoDesdeFecha(c.fecha);
                 }
                 c.neto105 = Number(c.neto105) || 0;
                 c.neto21 = Number(c.neto21) || 0;
@@ -2131,11 +2177,10 @@
                 return (partes.length === 3 && partes[1] === mes && partes[0] === anio);
             });
 
+            const objetivoMmYy = `${String(mes).padStart(2, '0')}/${String(anio).slice(-2)}`;
             const compsPeriodo = (emp.comprobantes || []).filter(c => {
                 const per = obtenerPeriodoComputo(c);
-                if (!per) return false;
-                const partes = per.split('-');
-                return (partes.length === 2 && partes[1] === mes && partes[0] === anio);
+                return per === objetivoMmYy;
             });
 
             let ivaDebito = 0, ivaCredito = 0;
@@ -2793,10 +2838,10 @@
                 const esDiferido = c.tipoOp === 'COMPRA' && perComputo && perFecha && perComputo !== perFecha;
                 const celdaPeriodo = c.tipoOp === 'COMPRA'
                     ? `<div class="flex flex-col items-start">
-                           <input type="month" value="${perComputo}" onchange="actualizarPeriodoComputoComprobante(${c.id}, this.value)" class="text-xs border ${esDiferido ? 'border-amber-400 bg-amber-50 text-amber-900' : 'border-gray-300 bg-white text-gray-800'} rounded px-1.5 py-1 font-bold num-row" title="Período fiscal de cómputo en Libro IVA Compras y DDJJ IVA">
-                           ${esDiferido ? `<span class="text-[10px] font-bold text-amber-700 mt-0.5">Diferido (Fec: ${perFecha.split('-').reverse().join('/')})</span>` : ''}
+                           <input type="text" maxlength="5" placeholder="mm/yy" value="${perComputo}" onchange="actualizarPeriodoComputoComprobante(${c.id}, this.value)" class="w-16 text-center text-xs border ${esDiferido ? 'border-amber-400 bg-amber-50 text-amber-900' : 'border-gray-300 bg-white text-gray-800'} rounded px-1.5 py-1 font-bold num-row" title="Período DDJJ en formato mm/yy (ej. 10/26)">
+                           ${esDiferido ? `<span class="text-[10px] font-bold text-amber-700 mt-0.5 num-row">Dif. (Emis: ${perFecha})</span>` : ''}
                        </div>`
-                    : `<span class="text-xs font-semibold text-gray-500 num-row">${perFecha ? perFecha.split('-').reverse().join('/') : '-'}</span>`;
+                    : `<span class="text-xs font-semibold text-gray-500 num-row">${perFecha || '-'}</span>`;
                 return `
                     <tr class="hover:bg-gray-50 text-xs sm:text-sm">
                         <td class="px-3 py-2.5 font-bold whitespace-nowrap ${c.tipoOp === 'VENTA' ? 'text-green-600' : 'text-red-600'}">${c.tipoOp}</td>
@@ -2950,12 +2995,12 @@
 
         function renderLibroIva(cont) {
             const emp = obtenerEmpresaActual();
+            const objetivoMmYyIva = `${String(filtroMesIva).padStart(2, '0')}/${String(filtroAnioIva).slice(-2)}`;
             const comprobantesFiltrados = emp.comprobantes.filter(c => {
                 if (c.tipoOp !== libroIvaModo) return false;
                 const per = obtenerPeriodoComputo(c);
-                const partes = per.split('-');
-                if (partes.length === 2) {
-                    return (partes[1] === filtroMesIva && partes[0] === filtroAnioIva);
+                if (per) {
+                    return per === objetivoMmYyIva;
                 }
                 return true;
             }).sort((a, b) => {
