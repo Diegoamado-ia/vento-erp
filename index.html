@@ -2084,11 +2084,64 @@
             reader.readAsText(file, 'utf-8');
         }
 
-        function procesarArchivoPercepciones(e) {
+        function importarRetencionOPercepcionArca(e, tipo) {
             const file = e.target.files[0];
             if (!file) return;
             const emp = obtenerEmpresaActual();
             const extension = file.name.split('.').pop().toLowerCase();
+            const etiquetaPlural = tipo === 'PERCEPCION' ? 'PERCEPCIONES' : 'RETENCIONES';
+
+            if (extension === 'csv') {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const lines = evt.target.result.split(/\r\n|\n/).filter(l => l.trim());
+                    let agregados = 0;
+
+                    lines.forEach((line, idx) => {
+                        const c = line.split(';').map(s => s.replace(/"/g, '').trim());
+                        if (idx === 0 && isNaN(parsearImporteImportacion(c[c.length - 1]))) return;
+
+                        const fechaRaw = (c.length >= 5 && /\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4}/.test(c[4]))
+                            ? c[4]
+                            : (c[0] || "2026-11-01");
+                        const fecha = normalizarFechaImportacion(fechaRaw);
+
+                        let importe = 0;
+                        for (let i = c.length - 1; i >= 0; i--) {
+                            if (c[i] !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(c[i])) {
+                                const val = parsearImporteImportacion(c[i]);
+                                if (val > 0) {
+                                    importe = val;
+                                    break;
+                                }
+                            }
+                        }
+
+                        const cuitAgente = c[2] || c[0] || "Agente ARCA";
+                        const regimen = c[1] ? `Rég. ${c[1]}` : "Gen.";
+                        const codImp = c[0] === "767" ? "IVA" : (c[0] || "IVA");
+
+                        if (importe > 0) {
+                            emp.retencionesPercepciones.push({
+                                id: Date.now() + agregados + Math.random(),
+                                fecha,
+                                impuesto: codImp,
+                                tipo,
+                                agente: `${cuitAgente} (${regimen})`,
+                                importe
+                            });
+                            agregados++;
+                        }
+                    });
+
+                    e.target.value = '';
+                    guardarEnLocalStorage();
+                    alert(`¡Se importaron ${agregados} ${etiquetaPlural} correctamente!`);
+                    renderizarVista();
+                };
+                reader.readAsText(file, 'utf-8');
+                return;
+            }
 
             if (extension === 'xlsx' || extension === 'xls') {
                 const reader = new FileReader();
@@ -2104,48 +2157,25 @@
                         const cuitAgente = row['CUIT Agente Ret./Perc.'] || row['CUIT'] || "Agente ARCA";
                         const regimen = row['Regimen'] || "Gen.";
                         if (importe > 0) {
-                            emp.retencionesPercepciones.push({ id: Date.now() + idx, fecha, impuesto: "IVA", tipo: "PERCEPCION", agente: `${cuitAgente} (Rég. ${regimen})`, importe });
+                            emp.retencionesPercepciones.push({ id: Date.now() + idx, fecha, impuesto: "IVA", tipo, agente: `${cuitAgente} (Rég. ${regimen})`, importe });
                             agregados++;
                         }
                     });
+                    e.target.value = '';
                     guardarEnLocalStorage();
-                    alert(`¡Se importaron ${agregados} PERCEPCIONES correctamente!`);
+                    alert(`¡Se importaron ${agregados} ${etiquetaPlural} correctamente!`);
                     renderizarVista();
                 };
                 reader.readAsArrayBuffer(file);
             }
         }
 
-        function procesarArchivoRetenciones(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const emp = obtenerEmpresaActual();
-            const extension = file.name.split('.').pop().toLowerCase();
+        function procesarArchivoPercepciones(e) {
+            importarRetencionOPercepcionArca(e, 'PERCEPCION');
+        }
 
-            if (extension === 'xlsx' || extension === 'xls') {
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    const data = new Uint8Array(evt.target.result);
-                    const workbook = XLSX.read(data, {type: 'array'});
-                    const json = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
-                    let agregados = 0;
-                    json.forEach((row, idx) => {
-                        let fechaRaw = row['Fecha Ret./Perc.'] || row['Fecha'] || "2026-09-01";
-                        let fecha = normalizarFechaImportacion(fechaRaw);
-                        const importe = parsearImporteImportacion(row['Importe Ret./Perc.'] || row['Importe'] || 0);
-                        const cuitAgente = row['CUIT Agente Ret./Perc.'] || row['CUIT'] || "Agente ARCA";
-                        const regimen = row['Regimen'] || "Gen.";
-                        if (importe > 0) {
-                            emp.retencionesPercepciones.push({ id: Date.now() + idx, fecha, impuesto: "IVA", tipo: "RETENCION", agente: `${cuitAgente} (Rég. ${regimen})`, importe });
-                            agregados++;
-                        }
-                    });
-                    guardarEnLocalStorage();
-                    alert(`¡Se importaron ${agregados} RETENCIONES correctamente!`);
-                    renderizarVista();
-                };
-                reader.readAsArrayBuffer(file);
-            }
+        function procesarArchivoRetenciones(e) {
+            importarRetencionOPercepcionArca(e, 'RETENCION');
         }
 
         function eliminarRetencionPercepcion(id) {
